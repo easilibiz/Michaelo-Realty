@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Message Alerts Opt-In | Michaelo Realty</title>
+  <meta name="description" content="Opt in to receive text messages from Michaelo Realty about your tenancy: maintenance updates, rent reminders, showings and building notices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></span>
+      <span class="brand-name">Michaelo Realty</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="index.html#properties">Properties</a>
+      <a href="sms.html" aria-current="page">Text Alerts</a>
+      <a class="btn" href="index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Text Message Alerts</div>
+        <h1>Sign up for text updates from Michaelo Realty</h1>
+        <p class="lead">Get timely texts about your home: maintenance updates, rent reminders, showing appointments and important building notices. Signing up is optional and you can opt out at any time.</p>
+      </div>
+
+      <div class="form-shell">
+        <form class="form-card" id="sms-form" novalidate>
+          <div class="row-2">
+            <div class="field">
+              <label for="first">First name</label>
+              <input id="first" name="first_name" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="last">Last name</label>
+              <input id="last" name="last_name" type="text" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required>
+          </div>
+          <div class="field">
+            <label for="email">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="property">Property address / unit <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+            <input id="property" name="property" type="text" autocomplete="street-address">
+          </div>
+
+          <div class="consent">
+            <input type="checkbox" id="sms-consent" name="sms_consent" value="yes">
+            <label for="sms-consent">
+              Yes, I agree to receive recurring text messages from <strong>Michaelo Realty</strong> at the mobile number provided about my tenancy, including maintenance updates, rent reminders, showing appointments and building notices. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out at any time; reply <strong>HELP</strong> for help. Consent is not a condition of renting or of any purchase. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">SMS Terms</a>.
+            </label>
+          </div>
+
+          <button class="btn" type="submit" id="sms-submit" disabled>Sign Up for Text Alerts</button>
+          <p class="fine">We will never sell or share your mobile number or opt-in consent with third parties or affiliates for marketing purposes.</p>
+          <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside>
+          <div class="info-box">
+            <h3>What you'll receive</h3>
+            <ul class="checklist">
+              <li>Maintenance request updates and scheduled repair visits</li>
+              <li>Rent due-date reminders and payment confirmations</li>
+              <li>Showing and move-in / move-out appointment reminders</li>
+              <li>Important building notices (water shut-offs, inspections)</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>Program details</h3>
+            <p><span class="kw">Program:</span> Michaelo Realty Resident Alerts</p>
+            <p><span class="kw">Frequency:</span> Varies, typically a few messages per month.</p>
+            <p><span class="kw">Cost:</span> Free from us. Message and data rates may apply from your carrier.</p>
+            <p><span class="kw">Opt out:</span> Reply <strong>STOP</strong> to any message.</p>
+            <p><span class="kw">Help:</span> Reply <strong>HELP</strong> to any message.</p>
+            <p style="margin:0">Carriers are not liable for delayed or undelivered messages.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-name" style="font-family:'DM Serif Display',Georgia,serif;font-size:1.4rem;margin-bottom:10px">Michaelo Realty</div>
+        <p>Multifamily rental housing, tenant management and housing management.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="sms.html">Text Alerts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">SMS Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span class="year">2026</span> Michaelo Realty. All rights reserved.</span>
+      <span>Photos via <a href="https://unsplash.com">Unsplash</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
