@@ -41,7 +41,7 @@ if (form) {
     if (!consent.checked) return show("Please check the box to agree to receive text messages.", false);
 
     if (!FORM_ENDPOINT) {
-      return show("Online sign-up isn't active yet. Please contact Michaelo Realty directly to sign up for text alerts.", false);
+      return show("Online sign-up isn't active yet. Please call (201) 771-0333 or email michael@michaelorealty.us to sign up for text alerts.", false);
     }
 
     submit.disabled = true;
@@ -60,7 +60,7 @@ if (form) {
       form.reset();
       show("Thank you! You're signed up. Reply STOP to any message to opt out.", true);
     } catch {
-      show("Something went wrong. Please try again, or contact us directly to sign up.", false);
+      show("Something went wrong. Please try again, or call (201) 771-0333 to sign up.", false);
     } finally {
       submit.textContent = "Sign Up for Text Alerts";
       submit.disabled = !consent.checked;
