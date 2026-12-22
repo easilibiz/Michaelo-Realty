@@ -1,7 +1,7 @@
 // Where the SMS sign-up form sends its data.
 // Paste a form endpoint here (for example a free Formspree form: https://formspree.io/f/xxxxxxx).
 // While it is empty, the form will not collect anything and tells the visitor to call instead.
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/xkjbpjwp";
 
 // Where the home page contact form sends its messages (a separate form endpoint, same idea).
 const CONTACT_ENDPOINT = "https://formspree.io/f/mjyrpgdv";
@@ -54,6 +54,7 @@ if (form) {
       data.consent_text = consent.nextElementSibling.textContent.replace(/\s+/g, " ").trim();
       data.consent_timestamp = new Date().toISOString();
       data.page = location.href;
+      data._subject = "Text alerts sign-up: " + first + " " + last;
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
