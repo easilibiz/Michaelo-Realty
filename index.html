@@ -115,13 +115,52 @@
     </div>
   </section>
 
-  <section class="cta-band" id="contact">
-    <div class="wrap">
+  <section class="section-alt" id="contact">
+    <div class="wrap form-shell">
       <div>
+        <div class="eyebrow">Contact Us</div>
         <h2>Get in touch</h2>
-        <p>Call <a href="tel:+12017710333" style="color:#e2c493">(201) 771-0333</a> or email <a href="mailto:michael@michaelorealty.us" style="color:#e2c493">michael@michaelorealty.us</a></p>
+        <p class="lead">Own a building, live in one of ours, or looking for a home? Send us a message and we'll get back to you.</p>
+        <div class="info-box">
+          <p><span class="kw">Call:</span> <a href="tel:+12017710333">(201) 771-0333</a></p>
+          <p style="margin:0"><span class="kw">Email:</span> <a href="mailto:michael@michaelorealty.us">michael@michaelorealty.us</a></p>
+        </div>
+        <p class="fine">Current resident? You can also <a href="sms.html">sign up for text alerts</a>.</p>
       </div>
-      <a class="btn btn-gold" href="sms.html">Sign Up for Text Alerts</a>
+
+      <form class="form-card" id="contact-form" novalidate>
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="c-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-topic">I am a</label>
+          <select id="c-topic" name="topic">
+            <option>Property owner</option>
+            <option>Current resident</option>
+            <option>Looking for a rental</option>
+            <option selected>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message" rows="5" required></textarea>
+        </div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" id="contact-submit">Send Message</button>
+        <p class="fine">We only use your details to reply to you. Sending this form does not sign you up for text messages. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        <div class="form-msg" id="contact-msg" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 </main>

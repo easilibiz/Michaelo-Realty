@@ -3,6 +3,9 @@
 // While it is empty, the form will not collect anything and tells the visitor to call instead.
 const FORM_ENDPOINT = "";
 
+// Where the home page contact form sends its messages (a separate form endpoint, same idea).
+const CONTACT_ENDPOINT = "https://formspree.io/f/mjyrpgdv";
+
 // Mobile menu
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".nav");
@@ -64,6 +67,57 @@ if (form) {
     } finally {
       submit.textContent = "Sign Up for Text Alerts";
       submit.disabled = !consent.checked;
+    }
+  });
+}
+
+// Contact form
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  const submit = document.getElementById("contact-submit");
+  const msg = document.getElementById("contact-msg");
+  const field = (name) => contactForm.elements[name];
+
+  const show = (text, ok) => {
+    msg.textContent = text;
+    msg.className = "form-msg " + (ok ? "ok" : "err");
+  };
+  const fail = (text, name) => {
+    show(text, false);
+    field(name).focus();
+  };
+
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (field("_gotcha").value) return; // filled in only by bots
+
+    if (!field("name").value.trim()) return fail("Please enter your name.", "name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field("email").value.trim())) return fail("Please enter a valid email address.", "email");
+    if (!field("message").value.trim()) return fail("Please enter a message.", "message");
+
+    if (!CONTACT_ENDPOINT) {
+      return show("Online messages aren't active yet. Please call (201) 771-0333 or email michael@michaelorealty.us.", false);
+    }
+
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    try {
+      const data = Object.fromEntries(new FormData(contactForm).entries());
+      delete data._gotcha;
+      data._subject = "Website message from " + data.name.trim();
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(res.status);
+      contactForm.reset();
+      show("Thank you! Your message was sent. We'll get back to you soon.", true);
+    } catch {
+      show("Something went wrong. Please try again, or call (201) 771-0333.", false);
+    } finally {
+      submit.textContent = "Send Message";
+      submit.disabled = false;
     }
   });
 }
